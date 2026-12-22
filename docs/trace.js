@@ -11,6 +11,22 @@ function add(parent, tag, text) {
   parent.append(node);
   return node;
 }
+function makeTable(parent, headers, label) {
+  const wrap = add(parent, 'div', '');
+  wrap.className = 'table-scroll';
+  wrap.tabIndex = 0;
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-label', label);
+  const table = add(wrap, 'table', '');
+  const head = add(add(table, 'thead', ''), 'tr', '');
+  headers.forEach(label => {add(head, 'th', label).scope = 'col';});
+  return add(table, 'tbody', '');
+}
+function tableRow(body, values) {
+  const tr = add(body, 'tr', '');
+  values.forEach(value => add(tr, 'td', value || '—'));
+  return tr;
+}
 function options(id, values) {
   const select = el(id);
   const previous = select.value;
@@ -25,6 +41,7 @@ function render() {
   let count = 0;
   let shown = 0;
   const fragment = document.createDocumentFragment();
+  const body = makeTable(fragment, ['Gene', 'Transcript', 'Class', 'Assigned tissue', 'Biotype', 'Details'], 'Transcript search results');
   for (const row of rows) {
     const [id, gene, symbol, biotype] = row;
     if (q && ![id, gene, symbol].some(x => x.toLowerCase().includes(q))) continue;
@@ -38,25 +55,41 @@ function render() {
     count++;
     if (shown >= limit) continue;
     shown++;
-    const card = add(fragment, 'details', '');
-    add(card, 'summary', `${symbol || gene} · ${id} · ${row[col] || 'Unassigned'}${row[col+1] ? ' · '+row[col+1] : ''}`);
-    card.addEventListener('toggle', () => {
-      if (!card.open || card.childElementCount > 1) return;
-      add(card, 'p', `${gene} · ${biotype || 'Biotype unavailable'}`);
-      const calls = add(card, 'ul', '');
-      ['Overall','Pooled shared','Female','Male'].forEach((name,i) => add(calls,'li',`${name}: ${row[4+i*2]} ${row[5+i*2]}`));
+    const tr = tableRow(body, [symbol || gene, id, row[col], row[col+1], biotype]);
+    const toggle = add(add(tr, 'td', ''), 'button', 'Expand');
+    toggle.type = 'button';
+    toggle.className = 'row-toggle';
+    const detail = add(body, 'tr', '');
+    detail.className = 'detail-row';
+    detail.hidden = true;
+    detail.id = `details-${shown}`;
+    toggle.setAttribute('aria-controls', detail.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    const card = add(detail, 'td', '');
+    card.colSpan = 6;
+    toggle.addEventListener('click', () => {
+      detail.hidden = !detail.hidden;
+      toggle.textContent = detail.hidden ? 'Expand' : 'Collapse';
+      toggle.setAttribute('aria-expanded', String(!detail.hidden));
+      if (detail.hidden || card.childElementCount) return;
+      add(card, 'p', `Gene ID: ${gene}`);
+      const calls = makeTable(card, ['Cohort', 'Class', 'Assigned tissue'], 'Cohort classifications');
+      ['Overall','Pooled shared','Female','Male'].forEach((name,i) =>
+        tableRow(calls, [name,row[4+i*2],row[5+i*2]]));
       const other = siblings.filter(s => s !== row);
       const siblingList = add(card, 'details', '');
       add(siblingList, 'summary', `Sibling isoforms (${other.length})`);
-      const list = add(siblingList, 'ul', '');
-      for (const s of other) add(list, 'li', `${s[0]} · ${s[col]} ${s[col+1]}`);
+      if (other.length) {
+        const list = makeTable(siblingList, ['Transcript','Class','Assigned tissue','Biotype'], 'Sibling isoforms');
+        for (const s of other) tableRow(list,[s[0],s[col],s[col+1],s[3]]);
+      }
       for (const t of traces.get(id) || []) {
         const locus = p => p.split(':').slice(1).join(':');
         add(card, 'p', `Promoter trace · ${t.tissue} · ${t.role}: ${t.transcript_id} (${locus(t.promoter)}) ↔ ${t.sibling} (${locus(t.sibling_promoter)})`);
       }
     });
   }
-  el('results').replaceChildren(fragment);
+  el('results').replaceChildren(...(count ? [fragment] : []));
   el('status').textContent = `${shown.toLocaleString()} shown of ${count.toLocaleString()} matching transcripts`;
   el('more').hidden = shown >= count;
 }
@@ -70,7 +103,7 @@ el('example').onclick = () => {
   controls.slice(1).forEach(id => {el(id).selectedIndex = 0;});
   el('query').value = 'ENST00000394618.9';
   limit = 10;
-  if (rows.length) {render(); const match = el('results').querySelector('details'); if (match) match.open = true;}
+  if (rows.length) {render(); const match = el('results').querySelector('.row-toggle'); if (match) match.click();}
 };
 async function fetchFile(name) {
   const response = await fetch(name);
