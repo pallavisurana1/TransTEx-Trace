@@ -7,8 +7,11 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem}
 th,td{padding:.55rem .65rem;border-bottom:1px solid #d2d8d4;vertical-align:top}
 th{background:#eeebf8;color:#302657;white-space:nowrap}
 #results>div>table{min-width:43rem}
-#results>div>table>tbody>tr:not(.detail-row)>td:nth-child(2){white-space:nowrap;font-family:ui-monospace,monospace}
-.detail-row>td{background:#f7f6fb;padding:.8rem 1rem}
-.detail-row p{margin:.25rem 0}
-.detail-row summary{margin:.5rem 0;font-weight:600}
-.row-toggle{margin:0;padding:.2rem .5rem;font-size:.85rem}
+
+#results .table-scroll{max-height:34rem}
+#results table{width:max-content;min-width:100%}
+#results th{position:sticky;top:0;z-index:1}
+#results td{max-width:24rem;overflow-wrap:anywhere}
+#results td:nth-child(2),#results td:nth-child(6){white-space:nowrap;font-family:ui-monospace,monospace}
+#results .annotation-cell{min-width:20rem}
+#results .annotation-cell div+div{margin-top:.25rem}
