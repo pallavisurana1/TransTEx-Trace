@@ -1,0 +1,22 @@
+---
+title: "TransTEx-Trace analysis"
+output: html_document
+params:
+  runs: null
+  execute: false
+---
+
+The controls use the same number of donors within each of the 18 tissues.
+F2 complements the existing F1 assignment. The original TSp calls, gene
+annotation and database resources must be present in the established GTEx layout.
+
+```{r female-control, eval=params$execute}
+stopifnot(dir.exists(params$runs))
+rscript <- file.path(R.home("bin"), "Rscript")
+run <- function(script, ...) {
+  stopifnot(system2(rscript, shQuote(c(script, params$runs, ...))) == 0L)
+}
+run("28_transtex_female_control.R", "prepare")
+run("28_transtex_female_control.R", "score")
+run("29_transtex_both_controls.R")
+```

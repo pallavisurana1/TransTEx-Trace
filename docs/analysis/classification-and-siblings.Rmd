@@ -1,0 +1,46 @@
+---
+title: "Classification and siblings"
+output: html_document
+---
+
+Scripts below retain their original command-line interfaces. Their headers show expected arguments and input paths. Run each script from the documented GTEx layout.
+
+## 12_transtex_table1.R
+
+```{r, eval=FALSE, code=readLines("scripts/12_transtex_table1.R")}
+```
+
+## 13_transtex_figure1.R
+
+```{r, eval=FALSE, code=readLines("scripts/13_transtex_figure1.R")}
+```
+
+## 1_transtex_prepare.R
+
+```{r, eval=FALSE, code=readLines("scripts/1_transtex_prepare.R")}
+```
+
+## 24_transtex_split_null.R
+
+```{r, eval=FALSE, code=readLines("scripts/24_transtex_split_null.R")}
+```
+
+## 2_transtex_score.R
+
+```{r, eval=FALSE, code=readLines("scripts/2_transtex_score.R")}
+```
+
+## 3_transtex_verify.R
+
+```{r, eval=FALSE, code=readLines("scripts/3_transtex_verify.R")}
+```
+
+## 4_transtex_pooled_shared.R
+
+```{r, eval=FALSE, code=readLines("scripts/4_transtex_pooled_shared.R")}
+```
+
+## 5_transtex_five_class_figures.R
+
+```{r, eval=FALSE, code=readLines("scripts/5_transtex_five_class_figures.R")}
+```

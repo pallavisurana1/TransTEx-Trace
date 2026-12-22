@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TransTEx-Trace</title><link rel="stylesheet" href="style.css"><script src="trace.js" defer></script></head><body>
+<header><p>GTEx v11 · transcript explorer</p><h1>TransTEx-Trace</h1><p>Tracing tissue specificity from transcript to sibling to promoter</p></header>
+<main><section><h2>Search transcript traces</h2><p>Explore the isoform pairs selected for promoter-network analysis across the shared tissues.</p><label for="query">Gene symbol, ENST or ENSG</label><input id="query" type="search" placeholder="LGALS12 or ENST00000394618.9"><button id="example" type="button">Open the LGALS12 example</button><p id="status" role="status">Loading traces…</p><div id="results"></div><button id="more" type="button" hidden>Show more</button></section>
+<section><h2>Worked example</h2><p>In adipose tissue, LGALS12 transcript ENST00000394618.9 was classified as TSp in the female run and TEn in the male run. Its modeled sibling is ENST00000415491.6. Their annotated starts are at positions 63,506,084 and 63,507,987 on chromosome 11, forward strand. The distinct starts let the promoter model represent the siblings as separate nodes. The trace records the selected pair and its annotation. Establishing TF binding or a reciprocal usage switch requires separate evidence.</p></section>
+<section><h2>Data and reproducibility</h2><ul>
+<li><a href="analysis/reproduce.Rmd">R Markdown reproduction workflow</a></li>
+<li><a href="analysis/classification-and-siblings.Rmd">Classification and siblings</a> · <a href="analysis/networks.Rmd">Networks</a> · <a href="analysis/usage-and-isotwas.Rmd">Usage and isoTWAS</a></li>
+<li><a href="lake/manifest.csv">Data lake manifest</a> · <a href="analysis/build_lake.Rmd">Lake build notebook</a> · <a href="lake/tf_split_counts.parquet">TF split counts</a></li>
+<li><a href="https://pallavisurana1.github.io/TransTEx_datasets/">Existing TransTEx browser for expression-class lookup</a></li></ul></section></main>
+</body></html>

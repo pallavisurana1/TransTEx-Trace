@@ -1,0 +1,46 @@
+---
+title: "Usage and isotwas"
+output: html_document
+---
+
+Scripts below retain their original command-line interfaces. Their headers show expected arguments and input paths. Run each script from the documented GTEx layout.
+
+## 17_transtex_dtu.R
+
+```{r, eval=FALSE, code=readLines("scripts/17_transtex_dtu.R")}
+```
+
+## 18_transtex_testis_candidates.R
+
+```{r, eval=FALSE, code=readLines("scripts/18_transtex_testis_candidates.R")}
+```
+
+## 19_transtex_edger_dtu.R
+
+```{r, eval=FALSE, code=readLines("scripts/19_transtex_edger_dtu.R")}
+```
+
+## 20_transtex_sex_only_edger.R
+
+```{r, eval=FALSE, code=readLines("scripts/20_transtex_sex_only_edger.R")}
+```
+
+## 21_transtex_hit_siblings.R
+
+```{r, eval=FALSE, code=readLines("scripts/21_transtex_hit_siblings.R")}
+```
+
+## 22_transtex_autosomal_edger.R
+
+```{r, eval=FALSE, code=readLines("scripts/22_transtex_autosomal_edger.R")}
+```
+
+## 22_transtex_mapping_diagnostics.R
+
+```{r, eval=FALSE, code=readLines("scripts/22_transtex_mapping_diagnostics.R")}
+```
+
+## 23_transtex_cancer_evidence.R
+
+```{r, eval=FALSE, code=readLines("scripts/23_transtex_cancer_evidence.R")}
+```
