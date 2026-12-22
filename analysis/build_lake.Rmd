@@ -1,0 +1,34 @@
+---
+title: "Build the aggregate data lake"
+output: html_document
+params:
+  runs: null
+  lake: "../lake"
+  execute: false
+---
+
+```{r lake, eval=params$execute}
+library(data.table)
+library(arrow)
+catalog <- data.table(
+  name=c("tf_recurrence","tf_split_counts","tf_coverage","autosomal_usage","cancer_cross_reference"),
+  file=c("7_tf_programs/tf_recurrence_both_controls.csv",
+         "7_tf_programs/tf_recurrence_paired_both_controls.csv",
+         "7_tf_programs/all_tissue_test_coverage.csv",
+         "3_fig2_network_tf/figure2e_autosomal_annotated_hits.csv",
+         "5_cancer_crossref/isotwas_lookup/candidate_cancer_evidence.csv"),
+  primary_key=c("tissue,original_group,TF,replicate,contrast,arm",
+        "tissue,original_group,replicate","tissue,group",
+        "tissue,transcript_id","tissue,transcript_id,source")
+)
+dir.create(params$lake, recursive=TRUE, showWarnings=FALSE)
+catalog[, rows := NA_integer_]
+for (i in seq_len(nrow(catalog))) {
+  x <- fread(file.path(params$runs,"results",catalog$file[i]))
+  key_fields <- strsplit(catalog$primary_key[i],",",fixed=TRUE)[[1]]
+  stopifnot(!anyDuplicated(x,by=key_fields))
+  write_parquet(x,file.path(params$lake,paste0(catalog$name[i],".parquet")))
+  catalog[i,rows:=nrow(x)]
+}
+fwrite(catalog,file.path(params$lake,"manifest.csv"))
+```

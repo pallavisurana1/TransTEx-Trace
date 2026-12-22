@@ -1,0 +1,6 @@
+name,file,primary_key,rows
+tf_recurrence,7_tf_programs/tf_recurrence_both_controls.csv,"tissue,original_group,TF,replicate,contrast,arm",1770
+tf_split_counts,7_tf_programs/tf_recurrence_paired_both_controls.csv,"tissue,original_group,replicate",30
+tf_coverage,7_tf_programs/all_tissue_test_coverage.csv,"tissue,group",36
+autosomal_usage,3_fig2_network_tf/figure2e_autosomal_annotated_hits.csv,"tissue,transcript_id",12
+cancer_cross_reference,5_cancer_crossref/isotwas_lookup/candidate_cancer_evidence.csv,"tissue,transcript_id,source",17

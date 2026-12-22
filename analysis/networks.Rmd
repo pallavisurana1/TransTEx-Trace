@@ -1,0 +1,41 @@
+---
+title: "Networks"
+output: html_document
+---
+
+Scripts below retain their original command-line interfaces. Their headers show expected arguments and input paths. Run each script from the documented GTEx layout.
+
+## 14_transtex_panda_lioness.R
+
+```{r, eval=FALSE, code=readLines("scripts/14_transtex_panda_lioness.R")}
+```
+
+## 15_transtex_network_figures.R
+
+```{r, eval=FALSE, code=readLines("scripts/15_transtex_network_figures.R")}
+```
+
+## 16_transtex_all_tsp.R
+
+```{r, eval=FALSE, code=readLines("scripts/16_transtex_all_tsp.R")}
+```
+
+## 25_transtex_tf_program_enrichment.R
+
+```{r, eval=FALSE, code=readLines("scripts/25_transtex_tf_program_enrichment.R")}
+```
+
+## 26_transtex_edge_validation.R
+
+```{r, eval=FALSE, code=readLines("scripts/26_transtex_edge_validation.R")}
+```
+
+## 27_transtex_knocktf_web_inputs.R
+
+```{r, eval=FALSE, code=readLines("scripts/27_transtex_knocktf_web_inputs.R")}
+```
+
+## 29_transtex_both_controls.R
+
+```{r, eval=FALSE, code=readLines("scripts/29_transtex_both_controls.R")}
+```
